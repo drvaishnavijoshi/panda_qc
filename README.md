@@ -1,8 +1,8 @@
 # PANDA-QC
 
-**PAN**oramic **A**nnotation **D**ata **A**udit — **QC** for ARIA bone-density annotations.
+**PAN**oramic **A**nnotation **D**ata **A**udit — **QC** for bone-density annotations.
 
-A local tool for checking ARIA annotation exports before you accept them. It reads an export folder,
+A local tool for checking OPG annotation exports before you accept them. It reads an export folder,
 runs geometry checks on every submitted case, shows each case's annotations, and records your
 Accept / Return decision with a comment. Nothing is uploaded anywhere; it runs on your computer.
 
@@ -22,11 +22,11 @@ Needs Python 3.10 or newer (python.org).
 
 ## Use it
 
-1. At the top right, paste or browse to the **extracted ARIA export folder** (the one containing `tables/`,
+1. At the top right, paste or browse to the **extracted annotation export folder** (the one containing `tables/`,
    `annotations/`, `masks/`, `coco/`, or the folder above it), and the **DICOM parent folder** holding the
    original .dcm files (subfolders are searched). Switch batches any time; recent folders are remembered.
    A .zip export can also be uploaded from the sidebar.
-2. ARIA exports do not include the images, so without a DICOM folder the viewer draws annotations over
+2. Annotation exports do not include the images, so without a DICOM folder the viewer draws annotations over
    the exported mask. The review table shows each case's matching DICOM file.
 3. **Batch overview** shows data completeness (age, sex, reference standard, calibration), issues by
    check, and objects that were marked absent across the batch.
@@ -35,11 +35,11 @@ Needs Python 3.10 or newer (python.org).
    `qc_review/decisions.csv` inside the export folder, so you can stop and continue later.
 5. **Repeat agreement** pairs up any radiograph annotated more than once and shows the differences;
    ICC(2,1) appears once there are 5 or more pairs.
-6. **Master file** keeps one CSV with every case from every batch: ARIA pseudonym, DICOM file, batch,
+6. **Master file** keeps one CSV with every case from every batch: pseudonym, DICOM file, batch,
    QC verdict, your decision and the measurements. Click "Add / update this batch" after each review;
    re-adding a batch updates its rows. Close the file in Excel before updating.
 7. **Decisions & export** downloads the full QC report, the return list for the annotator, and the
-   accepted list. Accept/return still has to be done in ARIA itself; this list tells you which ones.
+   accepted list. Accept/return still has to be done in annotation interface itself; this list tells you which ones.
 
 ## Tuning the checks
 
@@ -65,7 +65,7 @@ A case is RETURN if any RETURN check fires, otherwise CHECK if any CHECK fires, 
 | Line not perpendicular to border | MCW/PMI lines more than N° off the normal to the lower border |
 | Antegonial point behind gonion | Antegonial notch placed on the ramus |
 | Left/right height asymmetry, PMI outside range | Implausible values worth a second look |
-| ARIA value differs from recomputed | ARIA's exported PMI disagrees with the geometry (software check) |
+| OPG Annotation  value differs from recomputed | OPG Annotation 's exported PMI disagrees with the geometry (software check) |
 | MCI differs by side, MCI not linked, same radiograph | Information only by default |
 
 ## Files
@@ -76,5 +76,3 @@ A case is RETURN if any RETURN check fires, otherwise CHECK if any CHECK fires, 
 - `requirements.txt`, `run_portal.bat`, `.streamlit/config.toml`
 - `qc_settings.json`: your saved folders and check settings (delete it before sharing the portal)
 
-Built for ARIA export bundle format 1.0.0. If a later ARIA version changes the export layout,
-`load_export` in `qc_core.py` is the place to adapt.
