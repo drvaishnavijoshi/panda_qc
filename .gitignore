@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+setup_log.txt
+
+# Local, machine-specific settings (folder paths, saved layouts)
+qc_settings.json
+
+# Generated data: case decisions and the master file are patient-adjacent outputs,
+# not source code, and the master file carries case pseudonyms and measurements.
+qc_review/
+master_file.csv
+master_export*.csv
+master_export*.xlsx
+pandaqc_report.csv
+pandaqc_return_list.csv
+pandaqc_accepted_list.csv
